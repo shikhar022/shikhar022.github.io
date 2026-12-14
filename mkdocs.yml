@@ -1,0 +1,65 @@
+site_name: Shikhar Srivastava · System Designs
+site_description: High-level designs of large-scale backend systems by Shikhar Srivastava.
+site_url: https://shikhar022.github.io/
+repo_url: https://github.com/shikhar022/shikhar022.github.io
+repo_name: shikhar022/shikhar022.github.io
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - High-Level Designs:
+      - Overview: hld/index.md
+      - Cache Platform (4T req/day): hld/cache-platform.md
+      - Adaptive Rate Limiting & Pruning: hld/adaptive-rate-limiting.md
+      - Agent-Native Planogram Ecosystem: hld/agent-native-planogram.md
+      - Real-Time QSR Inventory: hld/realtime-inventory.md
+      - Connected Chai Machine: hld/connected-chai-machine.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  social:
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/shikhar-srivastava-024
+    - icon: fontawesome/brands/github
+      link: https://github.com/shikhar022
