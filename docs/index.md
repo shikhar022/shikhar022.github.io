@@ -1,57 +1,92 @@
 ---
 title: Shikhar Srivastava
+template: home.html
 hide:
   - navigation
+  - toc
 ---
 
-# Shikhar Srivastava
+<!--
+  The landing page is a terminal session. Each .t-step is one command and its output;
+  terminal.js types the commands out on first visit (click or press any key to skip).
+  Without JavaScript, or with reduced motion, everything is shown at once.
+  TODO(owner): add years to the career log, and real highlights for HERE and Sapient.
+-->
 
-**Backend & platform engineering leader · 14 years · JVM, AWS, Kubernetes**
+<div class="term" data-animate>
+  <div class="term-bar" aria-hidden="true">
+    <span class="term-bar__title">shikhar@gems: ~</span>
+    <span class="term-bar__controls"><span>–</span><span>▢</span><span>✕</span></span>
+  </div>
+  <div class="term-body">
+    <section class="t-step" aria-label="About">
+      <p class="t-line" aria-hidden="true"><span class="t-user">shikhar@gems</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">neofetch</span></p>
+      <div class="t-out neofetch">
+        <pre class="neofetch__art" aria-hidden="true"><span>   ██████     ██████ </span><span>  ██         ██      </span><span>   ██████     ██████ </span><span>        ██         ██</span><span>   ██████     ██████ </span><span>  backend · platform</span></pre>
+        <div class="neofetch__info">
+          <h1>shikhar<span class="t-dim">@</span>gems</h1>
+          <div class="neofetch__rule" aria-hidden="true">────────────────────────────</div>
+          <dl>
+            <dt>name</dt><dd>Shikhar Srivastava</dd>
+            <dt>role</dt><dd>Backend &amp; platform engineering leader</dd>
+            <dt>uptime</dt><dd><span class="t-yellow">14 years</span></dd>
+            <dt>kernel</dt><dd>JVM</dd>
+            <dt>infra</dt><dd>AWS · Kubernetes</dd>
+            <dt>peak load</dt><dd><span class="t-orange">~4 trillion requests/day</span></dd>
+            <dt>first</dt><dd>real-time inventory in Indian QSR</dd>
+            <dt>now</dt><dd>agent-native platform <span class="t-dim">@</span> <span class="t-red">Target</span></dd>
+            <dt>orgs</dt><dd><span class="t-red">target</span> <span class="t-orange">agoda</span> <span class="t-green">chaayos</span> <span class="t-cyan">here</span> <span class="t-magenta">sapient</span></dd>
+          </dl>
+          <div class="palette" aria-hidden="true"><span style="background:#2e3436"></span><span style="background:#ef5959"></span><span style="background:#8ae234"></span><span style="background:#fce94f"></span><span style="background:#729fcf"></span><span style="background:#c49bd8"></span><span style="background:#34e2e2"></span><span style="background:#d3d7cf"></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="t-step" aria-label="High-level designs">
+      <p class="t-line" aria-hidden="true"><span class="t-user">shikhar@gems</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">ls -l ~/designs</span></p>
+      <div class="t-out">
+        <p class="t-dim">total 5</p>
+        <ul class="ls">
+          <li><span class="perm">-rw-r--r--</span><span class="owner">agoda</span><a href="hld/cache-platform/">cache-platform.md</a><span class="note">4T req/day · multi-tier cache · stampede protection</span></li>
+          <li><span class="perm">-rw-r--r--</span><span class="owner">agoda</span><a href="hld/adaptive-rate-limiting/">adaptive-rate-limiting.md</a><span class="note">latency-driven limits · long-tail pruning</span></li>
+          <li><span class="perm">-rw-r--r--</span><span class="owner">target</span><a href="hld/agent-native-planogram/">agent-native-planogram.md</a><span class="note">AI agents · guardrails · human-in-the-loop</span></li>
+          <li><span class="perm">-rw-r--r--</span><span class="owner">chaayos</span><a href="hld/realtime-inventory/">realtime-inventory.md</a><span class="note">first in QSR · event-sourced · offline-first</span></li>
+          <li><span class="perm">-rw-r--r--</span><span class="owner">chaayos</span><a href="hld/connected-chai-machine/">connected-chai-machine.md</a><span class="note">IoT · edge gateway · fleet rollouts</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="t-step" aria-label="Career">
+      <p class="t-line" aria-hidden="true"><span class="t-user">shikhar@gems</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">cat /var/log/career.log</span></p>
+      <div class="t-out">
+        <ul class="bootlog">
+          <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">target.service</span>: leading an agent-native ecosystem for planogram building</li>
+          <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">agoda.service</span>: led the cache platform (~4T req/day) and adaptive rate limiting</li>
+          <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">chaayos.service</span>: led the connected chai machine and real-time inventory</li>
+          <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">here.service</span>: big tech · location platform</li>
+          <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">sapient.service</span>: consulting</li>
+          <li><span class="ok">[  <b>OK</b>  ]</span> Reached target <span class="t-cyan">14-years.target</span>.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="t-step" aria-label="Stack">
+      <p class="t-line" aria-hidden="true"><span class="t-user">shikhar@gems</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">cat ~/stack.yml</span></p>
+      <div class="t-out">
+        <pre class="yaml"><span class="k">languages</span><span class="p">:</span> <span class="p">[</span><span class="v">java</span><span class="p">,</span> <span class="v">jvm ecosystem</span><span class="p">,</span> <span class="v">full-stack</span><span class="p">]</span>
+<span class="k">cloud</span><span class="p">:</span>     <span class="p">[</span><span class="v">aws</span><span class="p">,</span> <span class="v">kubernetes</span><span class="p">]</span>
+<span class="k">systems</span><span class="p">:</span>   <span class="p">[</span><span class="v">caching at scale</span><span class="p">,</span> <span class="v">overload control</span><span class="p">,</span> <span class="v">event streaming</span><span class="p">,</span> <span class="v">multi-tenancy</span><span class="p">]</span>
+<span class="k">ai</span><span class="p">:</span>        <span class="p">[</span><span class="v">agent orchestration</span><span class="p">,</span> <span class="v">evals</span><span class="p">,</span> <span class="v">human-in-the-loop</span><span class="p">]</span></pre>
+      </div>
+    </section>
+    <section class="t-step" aria-label="Contact">
+      <p class="t-line" aria-hidden="true"><span class="t-user">shikhar@gems</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">cat ~/.contact</span></p>
+      <div class="t-out">
+        <p><span class="t-cyan">linkedin</span> <span class="t-dim">→</span> <a href="https://www.linkedin.com/in/shikhar-srivastava-024">linkedin.com/in/shikhar-srivastava-024</a></p>
+        <p><span class="t-cyan">github  </span> <span class="t-dim">→</span> <a href="https://github.com/shikhar022">github.com/shikhar022</a></p>
+      </div>
+    </section>
+    <section class="t-step" aria-hidden="true">
+      <p class="t-line"><span class="t-user">shikhar@gems</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span><span class="cursor"></span></p>
+    </section>
+  </div>
+</div>
 
-I design and lead the build of backend systems that have to stay correct and fast under very high load, from a cache platform serving about **4 trillion requests a day** to the **first real-time inventory system in the Indian QSR industry**.
-
-I have worked across startups, consulting and big tech (**Target, Agoda, Chaayos, HERE, Sapient**). I currently lead an agent-native platform effort at Target in India, one of the oldest global capability centres (GCCs) in India.
-
-[LinkedIn](https://www.linkedin.com/in/shikhar-srivastava-024){ .md-button .md-button--primary }
-[Browse the designs](hld/index.md){ .md-button }
-
----
-
-## High-level designs
-
-Each design covers the context, requirements, architecture, key flows, trade-offs, failure modes and outcomes.
-
-| Design | Organisation | Theme |
-|---|---|---|
-| [Cache platform at 4 trillion requests a day](hld/cache-platform.md) | Agoda | Distributed caching, multi-tenancy, stampede protection |
-| [Adaptive rate limiting & request pruning](hld/adaptive-rate-limiting.md) | Agoda | Overload control, adaptive concurrency, priority-based load shedding |
-| [Agent-native ecosystem for planogram building](hld/agent-native-planogram.md) | Target | AI agents, orchestration, human-in-the-loop |
-| [Real-time inventory for a QSR chain](hld/realtime-inventory.md) | Chaayos | Event sourcing, idempotent ingestion, offline-first |
-| [Software-connected chai making machine](hld/connected-chai-machine.md) | Chaayos | IoT, edge computing, fleet management |
-
----
-
-## What I work with
-
-| Area | Technologies and practices |
-|---|---|
-| Languages & frameworks | Java and JVM-based languages and frameworks; full-stack experience |
-| Cloud & platform | AWS, Kubernetes, containers, infrastructure as code |
-| Distributed systems | Caching at scale, event streaming, overload control, multi-tenancy |
-| Data | Relational and NoSQL stores, event-sourced ledgers, time-series |
-| AI systems | Agent orchestration, tool design, evaluation, human-in-the-loop workflows |
-| Leadership | Leading teams from zero to production, architecture reviews, platform adoption across many teams |
-
-<!-- TODO(owner): adjust this table to match the exact languages and tools you want to highlight. -->
-
-## Experience
-
-| Organisation | Type | Highlights |
-|---|---|---|
-| **Target** | Big tech / retail GCC | Leading an agent-native ecosystem for planogram building |
-| **Agoda** | Big tech / travel | Led the cache platform (~4T requests/day) and adaptive rate limiting with request pruning |
-| **Chaayos** | Startup / QSR | Led the connected chai machine software and the real-time inventory system, built from scratch |
-| **HERE Technologies** | Big tech / location | <!-- TODO(owner) --> |
-| **Sapient** | Consulting | <!-- TODO(owner) --> |
-
-<!-- TODO(owner): add years for each role and highlights for HERE and Sapient. -->
+<p class="term-hint">click a <span class="t-blue">.md</span> file to open a design · each one covers requirements, architecture, trade-offs and failure modes</p>

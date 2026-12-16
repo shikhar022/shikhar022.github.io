@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{#- Every page opens with the shell command that "printed" it, e.g.
+    shikhar@gems:~/hld$ cat cache-platform.md -#}
+{% block content %}
+  {% set src = page.file.src_uri %}
+  {% set dir = src.rsplit("/", 1)[0] if "/" in src else "" %}
+  <p class="term-prompt" aria-hidden="true">
+    <span class="t-user">shikhar@gems</span><span class="t-dim">:</span><span class="t-path">~{{ "/" ~ dir if dir }}</span><span class="t-dim">$</span>
+    <span class="t-cmd">cat {{ src.split("/")[-1] }}</span>
+  </p>
+  {{ super() }}
+{% endblock %}

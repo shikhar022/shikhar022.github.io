@@ -7,6 +7,7 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  custom_dir: overrides
   features:
     - navigation.instant
     - navigation.sections
@@ -15,23 +16,23 @@ theme:
     - toc.follow
     - content.code.copy
     - search.highlight
+  # Terminal look: one dark scheme, coloured by docs/assets/terminal.css.
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: amber
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: amber
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
+    scheme: slate
+    primary: custom
+    accent: custom
+  font:
+    text: JetBrains Mono
+    code: JetBrains Mono
   icon:
     repo: fontawesome/brands/github
+    logo: material/console
+
+extra_css:
+  - assets/terminal.css
+
+extra_javascript:
+  - assets/terminal.js
 
 nav:
   - Home: index.md

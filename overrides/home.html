@@ -1,0 +1,7 @@
+{% extends "main.html" %}
+
+{#- Landing page: the Markdown page is itself the terminal session, so no
+    automatic title, prompt line or edit button. -#}
+{% block content %}
+  {{ page.content }}
+{% endblock %}
