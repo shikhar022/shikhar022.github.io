@@ -49,7 +49,7 @@ hide:
           <li><span class="perm">-rw-r--r--</span><span class="owner">agoda</span><a href="hld/adaptive-rate-limiting/">adaptive-rate-limiting.md</a><span class="note">latency-driven limits · long-tail pruning</span></li>
           <li><span class="perm">-rw-r--r--</span><span class="owner">target</span><a href="hld/agent-native-planogram/">agent-native-planogram.md</a><span class="note">AI agents · guardrails · human-in-the-loop</span></li>
           <li><span class="perm">-rw-r--r--</span><span class="owner">chaayos</span><a href="hld/realtime-inventory/">realtime-inventory.md</a><span class="note">first in QSR · event-sourced · offline-first</span></li>
-          <li><span class="perm">-rw-r--r--</span><span class="owner">chaayos</span><a href="hld/connected-chai-machine/">connected-chai-machine.md</a><span class="note">IoT · edge gateway · fleet rollouts</span></li>
+          <li><span class="perm">-rw-r--r--</span><span class="owner">chaayos</span><a href="hld/connected-chai-machine/">connected-chai-machine.md</a><span class="note">IoT · MQTT · every café · milk wastage under 2%</span></li>
         </ul>
       </div>
     </section>

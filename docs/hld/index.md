@@ -18,4 +18,4 @@ Designs of systems I have led.
 ## Retail & IoT
 
 - **[Real-time inventory for a QSR chain](realtime-inventory.md)** (Chaayos): recipe-based depletion, event-sourced ledger, offline-first cafés.
-- **[Software-connected chai making machine](connected-chai-machine.md)** (Chaayos): edge gateway, device fleet, recipe rollouts.
+- **[Software-connected chai making machine](connected-chai-machine.md)** (Chaayos): Android orchestrator, in-house MQTT gateway, OTA recipes, milk wastage under 2%.

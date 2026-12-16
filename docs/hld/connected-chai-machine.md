@@ -1,116 +1,155 @@
 ---
-title: Software-Connected Chai Making Machine
-description: Connecting in-café chai machines to software so every cup is made to recipe, tracked and remotely managed.
+title: Software-Connected Chai Making Machines
+description: Connecting every Chaayos café's chai machines to the POS, kitchen and inventory systems, so each customised cup is brewed to recipe and every drop of milk is accounted for.
 ---
 
-# Software-Connected Chai Making Machine
+# Software-Connected Chai Making Machines
 
-> **Organisation:** Chaayos · **Role:** Led the software effort
+> **Organisation:** Chaayos · **Role:** Led a 20+ person cross-functional team (software, hardware, IT ops, product) · **Scale:** every Chaayos café, 3–4 machines per café, 500–10,000 cups per café per day
 
-<!-- TODO(owner): add team size, number of machines/cafés, hardware partner (if public), and what the machine actually did (brewing control, dispensing, telemetry). Correct anything below that differs from what you built. -->
+<!-- TODO(owner): confirm the cups-per-day range, and correct any mechanism in sections 6–8 that differs from what you built. -->
 
 ## 1. Context
 
-A chai chain's core product is made by hand at volume, so cups vary between cafés, between staff and between peak and off-peak hours. Recipes are customisable (milk, sugar, strength, add-ons), which makes consistency harder still.
+Chai is Chaayos's core product, and customers can customise it in many ways. Made by hand at high volume, two problems kept growing with the number of cafés:
 
-A connected chai machine makes the recipe part of software. An order from the POS becomes a precise brewing program, and every cup the machine makes becomes data.
+- **Consistency at scale.** The same order tasted different from café to café, shift to shift, and between peak and quiet hours.
+- **Variance in consumables.** Milk and condiments were used with no reliable link to what was sold, so wastage and over-use were invisible until stock counts, if at all.
+
+The answer had to keep supporting **every customisation Chaayos offers**, so a fixed-menu vending machine was not an option.
+
+The solution was chai machines that brew each cup **end to end**, driven by the same in-house point-of-sale and kitchen ordering system the café already used, with recipes controlled centrally, and with every brew feeding the real-time inventory system.
 
 ## 2. Requirements
 
 ### Functional
-- Receive orders from the POS and translate each customised order into a machine brewing program.
-- Manage a central recipe catalogue and push recipe updates to machines.
-- Collect telemetry: cups made, recipe used, brew times, ingredient levels, faults.
-- Support remote diagnostics and controlled firmware/config rollouts.
+- Send every chai order, with its customisations, from the POS and kitchen ordering system to a machine automatically.
+- Run several machines per café and spread orders across them.
+- Control recipes centrally and roll them out to every café's machines over the air.
+- Report what was brewed, so actual consumption of milk and condiments flows into inventory in real time.
+- Use that data to drive café-to-warehouse replenishment and prevent stock-outs.
 
 ### Non-functional
 | Concern | Target |
 |---|---|
-| Local autonomy | Machines keep working during internet outages |
-| Latency | Order to brew start in seconds, inside the café |
-| Safety | Only signed, validated recipes and firmware reach machines |
-| Fleet management | Staged rollouts and rollback across cafés |
+| Reliability | No lost or duplicated orders between POS and machine, even with flaky café networks and machine faults |
+| Throughput | 500–10,000 cups per café per day across 3–4 machines, with peak-hour bursts |
+| Consistency | Same recipe, same cup, in every café |
+| Change control | Recipe changes applied centrally and rolled out safely to every café |
+| Visibility | Consumption visible to café and warehouse operations in real time |
 
 ## 3. Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Cafe["Café (local network)"]
-        POS[POS] --> GW[Café edge gateway]
-        GW <--> M1[Chai machine 1]
-        GW <--> M2[Chai machine 2]
-        GW --> BUF[(Local buffer)]
+flowchart TB
+    subgraph Cloud["Cloud"]
+        direction LR
+        ADMIN[Recipe admin portal] --> RS[(Recipe catalogue)] --> OTA[OTA recipe distribution]
+        INV[Real-time inventory] --> FC[Replenishment forecasting] --> WH[Warehouse: café indents]
+        INV --> OPSD[Café & warehouse dashboards]
     end
 
-    GW <-->|MQTT over TLS| BROKER[Device messaging broker]
-    BROKER --> TEL[Telemetry ingestion]
-    TEL --> TS[(Time-series / analytics store)]
-    TS --> DASH[Ops & quality dashboards]
-    TEL --> INV[Inventory system:<br/>actual consumption]
+    subgraph Cafe["Each café"]
+        POS[In-house POS] --> KOS[Kitchen ordering system]
+        KOS --> GW[In-house MQTT gateway]
+        GW <--> TAB[Android tablet: machine orchestrator]
+        TAB <-->|custom IoT protocol| M1[Chai machine 1]
+        TAB <--> M2[Chai machine 2]
+        TAB <--> M3[Chai machines 3-4]
+    end
 
-    REC[(Recipe catalogue)] --> FLEET[Fleet & config service]
-    FLEET -->|signed recipes, config, firmware| BROKER
-    TS --> ALERTS[Fault & maintenance alerts]
+    OTA -->|recipe updates| KOS
+    OTA -->|recipe updates| TAB
+    GW -->|brews & consumption| INV
+    POS -->|sales| INV
 ```
 
 ## 4. Components
 
 | Component | Responsibility |
 |---|---|
-| **Café edge gateway** | Bridges the POS and the machines on the local network, so ordering never depends on the internet. Buffers telemetry while offline. |
-| **Machine protocol adapter** | Translates a customised order (size, sugar, strength, add-ons) into the machine's brewing program, and machine states into events. |
-| **Device messaging broker** | Lightweight publish/subscribe for telemetry upstream and commands/config downstream, with per-device identity. |
-| **Recipe catalogue** | A single, versioned source of recipes, linked to the menu. |
-| **Fleet & config service** | Device registry and staged rollout of recipes, config and firmware, with rollback. |
-| **Telemetry ingestion & analytics** | Cups per machine, recipe adherence, brew times, faults, cleaning cycles. |
-| **Inventory integration** | Actual dispensed quantities feed the real-time inventory system, closing the loop between theoretical and actual consumption. |
+| **In-house POS & kitchen ordering system** | Takes the order with all its customisations and routes chai orders to the machines instead of the manual counter. |
+| **In-house MQTT gateway** | Custom messaging layer that carries orders down to the café's machine setup and status, completion and consumption events back up. |
+| **Android tablet orchestrator** | One per café. Receives orders, translates each customised order into a brewing program, assigns it to one of the café's 3–4 machines, and tracks it to completion. |
+| **Chai machines** | Brew each cup end to end from the program they receive, and report progress, completion and faults. |
+| **Recipe admin portal & catalogue** | Cloud-hosted, central control of recipes and customisation rules. |
+| **OTA recipe distribution** | Pushes recipe updates over the air to each café's POS, kitchen ordering system and tablet, so every machine brews the same recipe. |
+| **Real-time inventory system** | Built in-house. Turns each brew into precise milk and condiment consumption, giving live stock levels across café and warehouse operations. See [Real-time inventory](realtime-inventory.md). |
+| **Replenishment forecasting** | Predicts each café's orders to the central warehouse from current stock, the trend of the past 5–10 days, and seasonality. |
 
 ## 5. Key flows
 
+### An order becomes a cup
+
 ```mermaid
 sequenceDiagram
-    participant POS
-    participant GW as Edge gateway
+    participant POS as POS
+    participant KOS as Kitchen ordering
+    participant GW as MQTT gateway
+    participant TAB as Android orchestrator
     participant M as Chai machine
-    participant C as Cloud
+    participant INV as Inventory
 
-    POS->>GW: order: ginger chai, less sugar, large
-    GW->>GW: map to brewing program (recipe v12)
-    GW->>M: start program
-    M-->>GW: progress / done / fault
-    GW-->>POS: ready
-    GW-)C: telemetry (buffered if offline)
-    C-)GW: new recipe version (staged rollout)
+    POS->>KOS: order: ginger chai, less sugar, large
+    KOS->>GW: publish chai order
+    GW->>TAB: deliver order
+    TAB->>TAB: build brewing program from current recipe
+    TAB->>M: assign to a free machine
+    M-->>TAB: brewing… done (or fault)
+    TAB-->>GW: order complete + quantities used
+    GW-->>KOS: ready for pickup
+    GW-)INV: consumption event
 ```
+
+### Recipe change
+1. Product or operations teams change a recipe in the admin portal.
+2. The change is distributed over the air to every café's POS, kitchen ordering system and orchestrator tablet.
+3. From then on, each new order is brewed with the new recipe, and inventory consumption follows the same recipe.
+
+### Café-to-warehouse replenishment
+1. Each brew reduces café stock in the real-time inventory system.
+2. Forecasting combines current stock, the trend of the last 5–10 days and seasonality to predict what each café needs.
+3. Indents are raised to the central warehouse ahead of stock-outs, with headroom for sudden order surges.
 
 ## 6. Design decisions and trade-offs
 
 | Decision | Alternatives considered | Why |
 |---|---|---|
-| **Local edge gateway** in each café | Machines talk to the cloud directly | Café internet is unreliable; making a cup must never depend on it. |
-| **MQTT-style messaging** | HTTP polling | Low overhead, works over poor links, and handles both telemetry and commands. |
-| **Recipes as versioned, signed config** | Recipes stored only on the machine | One central change updates the whole fleet consistently and can be rolled back. |
-| **Staged rollouts** | Push to all machines at once | A bad recipe or firmware build affects a few cafés, not all of them. |
-| **Telemetry feeds inventory** | Separate systems | Dispensed quantities are the most accurate consumption data available. |
+| **One Android tablet orchestrating several machines per café** | Each machine connected to the POS directly | One place per café to queue orders, balance load across machines, and handle a machine going down. Machines stay simple. |
+| **In-house MQTT gateway** | Request/response HTTP from POS to machines | Lightweight publish/subscribe suits many small, frequent order and status messages over café networks, in both directions. |
+| **Machines driven by the existing POS and kitchen system** | A separate ordering screen on the machine | Staff keep one workflow, and every customisation the POS supports reaches the machine without re-entry. |
+| **Recipes controlled centrally, pushed over the air** | Recipes configured on each machine | One change reaches every café consistently, which is the whole point of the consistency goal. |
+| **Brews feed inventory directly** | Estimate usage from sales | Actual dispensed quantities are the most accurate consumption data, which is what brought variance under control. |
+| **Forecast from recent trend plus seasonality** | Fixed par-level reordering | Café demand moves with day of week, weather and season; a trend-based forecast cuts stock-outs without overstocking. |
 
 ## 7. Failure modes and resilience
 
+The hardest problem was making ordering resilient and fault-tolerant across a mix of web technologies and custom IoT protocols.
+
 | Failure | Detection | Mitigation |
 |---|---|---|
-| Internet outage | Gateway heartbeat | Local operation continues; telemetry buffered and replayed. |
-| Machine fault mid-brew | Fault events | POS notified; staff fall back to manual preparation; maintenance ticket raised. |
-| Bad recipe or firmware | Canary café metrics | Staged rollout with rollback. |
-| Device compromise | Identity and signature checks | Per-device credentials; only signed payloads accepted. |
+| Message lost between POS and machines | Missing acknowledgement | Acknowledged delivery with retries; order ids make retries safe. |
+| Duplicate delivery after a retry | Order id already seen | Idempotent handling: the same order is never brewed twice. |
+| A machine faults mid-shift | Fault or missing heartbeat | Orchestrator stops assigning to it and spreads orders across the remaining machines; staff alerted. |
+| Café network unstable | Connection health | Orders queue and are delivered once the link recovers. |
+| Bad recipe rolled out | Reports from cafés, consumption anomalies | Central fix in the admin portal, pushed again over the air. |
+| Sudden order surge | Forecast vs actual | Forecast keeps buffer stock for surges; real-time levels flag cafés running low. |
+
+<!-- TODO(owner): replace these mitigations with the exact mechanisms you used (QoS levels, ack/retry scheme, failover behaviour, offline handling). -->
 
 ## 8. Observability and operations
 
-- Fleet health: online machines, fault rates, firmware and recipe versions.
-- Quality: recipe adherence and brew-time distributions per café.
-- Maintenance: cleaning-cycle compliance and predicted service needs.
+- Live order flow per café: queued, brewing, completed, failed.
+- Machine health: online status, faults, utilisation per machine.
+- Consumption against recipe per café, which surfaces variance in milk and condiments.
+- Stock levels and forecast accuracy across cafés and the warehouse.
 
 ## 9. Outcomes
 
-<!-- TODO(owner): add outcomes (consistency, prep time, throughput at peak, training time for new staff). -->
+- **Milk wastage below 2%** across cafés.
+- **Café NPS up about 30 points** on average.
+- **Brand NPS rose from 28 to 42** within six months of the full rollout.
+- Rolled out to **every Chaayos café**.
 
 ## 10. What I would do differently
 
