@@ -7,7 +7,7 @@ description: Connecting in-café chai machines to software so every cup is made 
 
 > **Organisation:** Chaayos · **Role:** Led the software effort
 
-<!-- TODO(owner): add period, team size, number of machines/cafés, hardware partner (if public), and what the machine actually did (brewing control, dispensing, telemetry). Correct anything below that differs from what you built. -->
+<!-- TODO(owner): add team size, number of machines/cafés, hardware partner (if public), and what the machine actually did (brewing control, dispensing, telemetry). Correct anything below that differs from what you built. -->
 
 ## 1. Context
 

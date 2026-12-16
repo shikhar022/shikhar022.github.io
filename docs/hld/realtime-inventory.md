@@ -7,7 +7,7 @@ description: A from-scratch, recipe-aware inventory system giving every café a 
 
 > **Organisation:** Chaayos · **Role:** Led the build from scratch · **Distinction:** First real-time inventory system in the QSR industry
 
-<!-- TODO(owner): add period, team size, number of cafés, and any numbers you can share (wastage reduced, stock-outs reduced, time saved on counts). Correct anything below that differs from what you built. -->
+<!-- TODO(owner): add team size, number of cafés, and any numbers you can share (wastage reduced, stock-outs reduced, time saved on counts). Correct anything below that differs from what you built. -->
 
 ## 1. Context
 

@@ -7,7 +7,7 @@ description: Protecting core systems under stress by learning safe capacity from
 
 > **Organisation:** Agoda · **Role:** Led the effort
 
-<!-- TODO(owner): add period, team size, and public numbers (traffic share of long-tail partners, incidents prevented, availability improvement). Correct anything below that differs from what you built. -->
+<!-- TODO(owner): add team size, and public numbers (traffic share of long-tail partners, incidents prevented, availability improvement). Correct anything below that differs from what you built. -->
 
 ## 1. Context
 

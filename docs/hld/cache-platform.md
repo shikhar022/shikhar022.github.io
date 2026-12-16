@@ -7,7 +7,7 @@ description: A shared, self-service caching platform that lets product teams run
 
 > **Organisation:** Agoda · **Role:** Led the platform effort · **Scale:** ~4 trillion cache requests per day
 
-<!-- TODO(owner): add period, team size, and any numbers you can share publicly (hit ratio, p99, cost saved, number of onboarded teams). Correct any component below that differs from what you built. -->
+<!-- TODO(owner): add team size, and any numbers you can share publicly (hit ratio, p99, cost saved, number of onboarded teams). Correct any component below that differs from what you built. -->
 
 ## 1. Context
 

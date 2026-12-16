@@ -5,7 +5,7 @@ description: <One line: what it does and why it mattered>
 
 # <System name>
 
-> **Organisation:** <Company> · **Role:** <Your role> · **Period:** <YYYY–YYYY> · **Team:** <size / shape>
+> **Organisation:** <Company> · **Role:** <Your role> · **Team:** <size / shape>
 
 ## 1. Context
 

@@ -10,7 +10,6 @@ hide:
   The landing page is a terminal session. Each .t-step is one command and its output;
   terminal.js types the commands out on first visit (click or press any key to skip).
   Without JavaScript, or with reduced motion, everything is shown at once.
-  TODO(owner): add years to the career log.
 -->
 
 <div class="term" data-animate>
