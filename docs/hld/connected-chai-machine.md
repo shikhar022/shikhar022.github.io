@@ -5,9 +5,9 @@ description: Connecting every Chaayos café's chai machines to the POS, kitchen 
 
 # Software-Connected Chai Making Machines
 
-> **Organisation:** Chaayos · **Role:** Led a 20+ person cross-functional team (software, hardware, IT ops, product) · **Scale:** every Chaayos café, 3–4 machines per café, 500–10,000 cups per café per day
+> **Organisation:** Chaayos · **Role:** Led a 20+ person cross-functional team (software, hardware, IT ops, product) · **Scale:** every Chaayos café, 3–4 machines per café, 500–1,000 cups per café per day
 
-<!-- TODO(owner): confirm the cups-per-day range, and correct any mechanism in sections 6–8 that differs from what you built. -->
+<!-- TODO(owner): correct any mechanism in sections 6–8 that differs from what you built. -->
 
 ## 1. Context
 
@@ -33,7 +33,7 @@ The solution was chai machines that brew each cup **end to end**, driven by the 
 | Concern | Target |
 |---|---|
 | Reliability | No lost or duplicated orders between POS and machine, even with flaky café networks and machine faults |
-| Throughput | 500–10,000 cups per café per day across 3–4 machines, with peak-hour bursts |
+| Throughput | 500–1,000 cups per café per day across 3–4 machines, with peak-hour bursts |
 | Consistency | Same recipe, same cup, in every café |
 | Change control | Recipe changes applied centrally and rolled out safely to every café |
 | Visibility | Consumption visible to café and warehouse operations in real time |
@@ -153,4 +153,5 @@ The hardest problem was making ordering resilient and fault-tolerant across a mi
 
 ## 10. What I would do differently
 
-<!-- TODO(owner): one or two honest reflections. -->
+- **Custom, rooted Android tablets from day one.** I would start with our own rooted Android build, with little to no bloatware, instead of off-the-shelf tablets. The orchestrator is critical to every order in the café, so it should run nothing it does not need.
+- **One recipe construct for everything.** We built the chai recipe (what the machine brews) and the warehouse recipe (what inventory and replenishment consume) as two separate constructs. They should have been one from the beginning. A single recipe model, shared by the machines, inventory and the warehouse, would make recipe management far more thorough and able to handle even the smallest variations consistently across brewing, stock and ordering.
