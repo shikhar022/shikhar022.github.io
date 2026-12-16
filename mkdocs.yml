@@ -3,7 +3,7 @@ site_description: High-level designs of large-scale backend systems by Shikhar S
 site_url: https://shikhar022.github.io/
 repo_url: https://github.com/shikhar022/shikhar022.github.io
 repo_name: shikhar022/shikhar022.github.io
-edit_uri: edit/main/docs/
+edit_uri: ""
 
 theme:
   name: material
