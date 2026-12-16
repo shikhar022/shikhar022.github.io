@@ -11,4 +11,5 @@ Backend & platform engineering leader with **14 years** of experience building h
 - ☕ **Software-connected chai making machine** (Chaayos)
 
 📐 **High-level designs:** [shikhar022.github.io](https://shikhar022.github.io/)
+
 💼 **LinkedIn:** [shikhar-srivastava-024](https://www.linkedin.com/in/shikhar-srivastava-024)
