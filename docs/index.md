@@ -10,7 +10,7 @@ hide:
   The landing page is a terminal session. Each .t-step is one command and its output;
   terminal.js types the commands out on first visit (click or press any key to skip).
   Without JavaScript, or with reduced motion, everything is shown at once.
-  TODO(owner): add years to the career log, and a real highlight for Sapient.
+  TODO(owner): add years to the career log.
 -->
 
 <div class="term" data-animate>
@@ -62,7 +62,7 @@ hide:
           <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">agoda.service</span>: led the cache platform (~4T req/day) and adaptive rate limiting</li>
           <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">chaayos.service</span>: led the connected chai machine and real-time inventory</li>
           <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">here.service</span>: worked on location platform services</li>
-          <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">sapient.service</span>: consulting</li>
+          <li><span class="ok">[  <b>OK</b>  ]</span> Started <span class="unit">sapient.service</span>: cross-border cash management platform for one of the largest wealth management firms</li>
           <li><span class="ok">[  <b>OK</b>  ]</span> Reached target <span class="t-cyan">14-years.target</span>.</li>
         </ul>
       </div>
