@@ -4,18 +4,7 @@ title: High-Level Designs
 
 # High-Level Designs
 
-Designs of systems I have led. Each one follows the same structure, so they are easy to compare:
-
-1. Context
-2. Requirements (functional and non-functional)
-3. Architecture
-4. Components
-5. Key flows
-6. Design decisions and trade-offs
-7. Failure modes and resilience
-8. Observability and operations
-9. Outcomes
-10. What I would do differently
+Designs of systems I have led.
 
 ## Scale & platform
 
