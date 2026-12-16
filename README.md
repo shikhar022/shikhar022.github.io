@@ -36,7 +36,6 @@ docs/
   index.md          landing page: summary, experience, design index
   hld/              one file per high-level design
 templates/          HLD template
-profile/README.md   GitHub profile README (copy into the shikhar022/shikhar022 repo)
 mkdocs.yml          site configuration
 .github/workflows/  publish on every push to main
 ```
