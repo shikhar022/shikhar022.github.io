@@ -7,7 +7,7 @@ description: A from-scratch inventory system connecting every Chaayos café with
 
 > **Organisation:** Chaayos · **Role:** Led the effort; personally built variance reconciliation and predictive café ordering · **Team:** 12 engineers · **Scale:** ~10k orders/day at peak, two regional hubs (Delhi, Mumbai)
 
-<!-- TODO(owner): add outcomes and reflections. -->
+<!-- TODO(owner): add reflections in section 10. -->
 
 ## 1. Context
 
@@ -195,11 +195,10 @@ The switch from the third-party system was a one-time setup: the current invento
 
 ## 9. Outcomes
 
+- **Fine-grained, real-time control of wastage and variance** across cafés and warehouses, which directly improved the organisation's **EBITDA**.
 - The first deeply connected warehouse-and-café inventory network in the Indian QSR industry.
 - Every sale mapped to recipe-level consumption, available for trend review and analysis.
 - Together with the [connected chai machines](connected-chai-machine.md), milk wastage brought below 2% across cafés.
-
-<!-- TODO(owner): add measurable outcomes specific to inventory, e.g. stock-outs, time spent on counts and ordering, inventory held. -->
 
 ## 10. What I would do differently
 
