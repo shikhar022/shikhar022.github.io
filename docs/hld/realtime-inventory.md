@@ -7,7 +7,7 @@ description: A from-scratch inventory system connecting every Chaayos café with
 
 > **Organisation:** Chaayos · **Role:** Led the effort; personally built variance reconciliation and predictive café ordering · **Team:** 12 engineers · **Scale:** ~10k orders/day at peak, two regional hubs (Delhi, Mumbai)
 
-<!-- TODO(owner): confirm the variance review in section 5, the forecasting formula in section 5, and add outcomes and reflections. -->
+<!-- TODO(owner): confirm the forecasting formula in section 5, and add outcomes and reflections. -->
 
 ## 1. Context
 
@@ -143,9 +143,10 @@ suggested order  = expected demand for the next cycle − current stock − stoc
 <!-- TODO(owner): replace this outline with the actual statistics you used. -->
 
 ### Variance reconciliation
-Café staff count stock **every day at closing**. Each count is compared with the expected stock from the event store, and the difference is recorded as a variance event rather than overwriting the stock. Variance on critical items is tracked from the hub through to the café and reviewed by operations.
+Café staff count stock **every day at closing**. Each count is compared with the expected stock from the event store, and the difference is recorded as a variance event rather than overwriting the stock. Two levels of review:
 
-<!-- TODO(owner): how variance was reviewed and acted on. -->
+- **Café manager:** reviews the café's variance every day after the closing count.
+- **Operations:** reviews variance on critical items, tracked from the hub through to the café.
 
 ### Migration
 The switch from the third-party system was a one-time setup: the current inventory across cafés, warehouses and kitchens was loaded as opening stock, and the new system took over from that point.
