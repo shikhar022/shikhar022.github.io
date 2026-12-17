@@ -75,7 +75,7 @@ flowchart TB
 | **Recipe admin portal & catalogue** | Cloud-hosted, central control of recipes and customisation rules. |
 | **OTA recipe distribution** | Pushes recipe updates over the air to each café's POS, kitchen ordering system and tablet, so every machine brews the same recipe. |
 | **Real-time inventory system** | Built in-house. Turns each brew into precise milk and condiment consumption, giving live stock levels across café and warehouse operations. See [Real-time inventory](realtime-inventory.md). |
-| **Replenishment forecasting** | Predicts each café's orders to the central warehouse from current stock, the trend of the past 5–10 days, and seasonality. |
+| **Replenishment forecasting** | Predicts each café's orders to the central warehouse from current stock, consumption over a 14-day window, and quarterly seasonality, for a café manager to review. |
 
 ## 5. Key flows
 
@@ -108,7 +108,7 @@ sequenceDiagram
 
 ### Café-to-warehouse replenishment
 1. Each brew reduces café stock in the real-time inventory system.
-2. Forecasting combines current stock, the trend of the last 5–10 days and seasonality to predict what each café needs.
+2. Forecasting combines current stock, consumption over the last 14 days and quarterly seasonality to suggest what each café needs; the café manager reviews the suggestion.
 3. Indents are raised to the central warehouse ahead of stock-outs, with headroom for sudden order surges.
 
 ## 6. Design decisions and trade-offs
