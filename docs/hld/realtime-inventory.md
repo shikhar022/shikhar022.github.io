@@ -7,7 +7,7 @@ description: A from-scratch inventory system connecting every Chaayos café with
 
 > **Organisation:** Chaayos · **Role:** Led the effort; personally built variance reconciliation and predictive café ordering · **Team:** 12 engineers · **Scale:** ~10k orders/day at peak, two regional hubs (Delhi, Mumbai)
 
-<!-- TODO(owner): confirm the count cadence and variance review in sections 5 and 7, the forecasting formula in section 5, and add outcomes and reflections. -->
+<!-- TODO(owner): confirm the variance review in section 5, the forecasting formula in section 5, and add outcomes and reflections. -->
 
 ## 1. Context
 
@@ -30,7 +30,7 @@ It became the first system in the Indian QSR industry to connect a regional ware
 - Update café stock in real time from every order, through the recipe of each item sold.
 - Model finished and semi-finished items, their recipes, and their packaging types (such as UNIT and LOOSE), with conversions between units.
 - Track movements across the network: café orders to the regional warehouse and kitchen, dispatch, and receipt at the café.
-- Reconcile expected stock against physical counts and report variance.
+- Reconcile expected stock against daily closing counts and report variance.
 - Suggest each café's next order from its consumption, for a café manager to review.
 - Migrate from the third-party system without losing the current stock position.
 
@@ -143,9 +143,9 @@ suggested order  = expected demand for the next cycle − current stock − stoc
 <!-- TODO(owner): replace this outline with the actual statistics you used. -->
 
 ### Variance reconciliation
-Café staff count stock physically. Each count is compared with the expected stock from the event store, and the difference is recorded as a variance event rather than overwriting the stock. Variance on critical items is tracked from the hub through to the café and reviewed by operations.
+Café staff count stock **every day at closing**. Each count is compared with the expected stock from the event store, and the difference is recorded as a variance event rather than overwriting the stock. Variance on critical items is tracked from the hub through to the café and reviewed by operations.
 
-<!-- TODO(owner): how often counts happened, and how variance was reviewed and acted on. -->
+<!-- TODO(owner): how variance was reviewed and acted on. -->
 
 ### Migration
 The switch from the third-party system was a one-time setup: the current inventory across cafés, warehouses and kitchens was loaded as opening stock, and the new system took over from that point.
