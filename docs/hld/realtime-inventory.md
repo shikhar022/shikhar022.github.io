@@ -40,6 +40,7 @@ It became the first system in the Indian QSR industry to connect a regional ware
 | Freshness | Stock reflects each order in real time |
 | Throughput | ~10k orders/day at peak across two regions |
 | Correctness | Every order applied exactly once; every movement traceable |
+| Precision | Quantities tracked to 6 decimal places across unit conversions |
 | Flexibility | New items, recipes and packaging types without code changes |
 | Trust | Order suggestions good enough that managers adopt them |
 
@@ -150,6 +151,17 @@ Café staff count stock physically. Each count is compared with the expected sto
 The switch from the third-party system was a one-time setup: the current inventory across cafés, warehouses and kitchens was loaded as opening stock, and the new system took over from that point.
 
 ## 6. Design decisions and trade-offs
+
+### The hardest problems
+
+1. **Unit conversions across packaging types.** The same material moves as crates, packs, UNIT or LOOSE items, and is consumed in ml, grams or pieces. Every conversion had to be exact, or variance would be noise rather than signal.
+2. **Never losing or double-counting an order in the queue.** At around 10k orders a day, each order had to change stock exactly once, whatever retries or redeliveries happened between the cafés and the inventory service.
+3. **Precision to 6 decimal places.** Small per-order quantities, multiplied across thousands of orders and converted between units, drift quickly if rounded. Every transaction was tracked to 6 decimal places.
+4. **A forecast managers would trust.** Suggestions only help if café managers accept them. The model had to be accurate and simple enough to explain.
+
+<!-- TODO(owner): if you want, add one line per problem on how you solved it (e.g. decimal type used, idempotency key, how forecast accuracy was proven to managers). -->
+
+### Decisions
 
 | Decision | Alternatives considered | Why |
 |---|---|---|
