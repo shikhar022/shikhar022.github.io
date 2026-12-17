@@ -7,7 +7,6 @@ description: A from-scratch inventory system connecting every Chaayos café with
 
 > **Organisation:** Chaayos · **Role:** Led the effort; personally built variance reconciliation and predictive café ordering · **Team:** 12 engineers · **Scale:** ~10k orders/day at peak, two regional hubs (Delhi, Mumbai)
 
-<!-- TODO(owner): add reflections in section 10. -->
 
 ## 1. Context
 
@@ -202,4 +201,6 @@ The switch from the third-party system was a one-time setup: the current invento
 
 ## 10. What I would do differently
 
-<!-- TODO(owner): one or two honest reflections. -->
+- **Choose the stack with more awareness of its limits.** I would understand the trade-offs of each piece of the stack more deeply up front, rather than discovering them under production load.
+- **Build idempotency controls in from day one.** Making every order and movement safe to process more than once should be part of the foundation, not hardened later.
+- **Invest in a much better testing framework.** A test harness that pushes the system to its limits would have shown us where it would break before production did.
